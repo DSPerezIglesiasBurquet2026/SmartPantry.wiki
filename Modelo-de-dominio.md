@@ -14,7 +14,7 @@
 
 ## Invariantes del Sistema:
 - Un PantryItem pertenece a una única Pantry, y está a un único UserProfile; ningún otro usuario puede leer o modificar esa despensa (Regla de Negocio 3).
-- La cantidad (Cantidad.amount) de un PantryItem nunca puede ser negativa.
+- La cantidad (Cantidad.cantidad) de un PantryItem nunca puede ser negativa.
 - Un Producto se identifica de forma única por su código de barras cuando este existe; no se crean duplicados (Regla de Negocio 4).
 - Una advertencia solo se genera si el Producto declara ingredientes o alérgenos; si faltan, el resultado se marca como "no verificable" (Regla de Negocio 2).
 - Las DietaPrefencia de un UserProfile son privadas y no se comparten entre usuarios.
