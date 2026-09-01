@@ -1,4 +1,3 @@
-En markdawn:
 # Descripción de la Arquitectura adoptada
 #### Arquitectura:
 - Monolito en capas basado en ABP Application (Layered): un único backend desplegable, un repositorio y un pipeline.
