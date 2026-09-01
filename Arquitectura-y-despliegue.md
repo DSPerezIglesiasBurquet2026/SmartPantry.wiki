@@ -9,6 +9,31 @@
 ##### No se usan microservicios ni módulos desplegables independientes:
   * **Ventaja**: menor complejidad para desarrollar, probar y desplegar durante la cursada.
   * **Riesgo**: acoplamiento interno si no se respetan los límites entre capas (por ejemplo, que Application termine con lógica de dominio, o que Domain conozca detalles de EF Core).
+## Diagrama de Componentes
+```mermaid 
+flowchart LR
+    subgraph Cliente
+        Angular["Angular (SPA)"]
+    end
+
+    subgraph Backend["Backend ABP.io - monolito en capas"]
+        HttpApi["HttpApi / Host"]
+        Application["Application"]
+        Domain["Domain"]
+        EFCore["EntityFrameworkCore"]
+    end
+
+    DB[("SQL Server")]
+    OFF[["Open Food Facts (API externa)"]]
+
+    Angular -->|HTTPS / REST| HttpApi
+    HttpApi --> Application
+    Application --> Domain
+    Application --> EFCore
+    EFCore --> DB
+    Application -->|HTTPS| OFF
+```
+
 ## Diagrama de Despliegue
 ```mermaid 
 flowchart TB
